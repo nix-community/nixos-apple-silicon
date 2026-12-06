@@ -19,15 +19,14 @@
       };
 
       bootFiles = {
-        "m1n1/boot.bin" = pkgs.runCommand "boot.bin" { } ''
-          cat ${bootM1n1}/lib/m1n1/m1n1.bin \
-              ${config.boot.kernelPackages.kernel}/dtbs/apple/*.dtb \
-              ${bootUBoot}/u-boot-nodtb.bin.gz \
-              > $out
-          if [ -n "${config.boot.m1n1ExtraOptions}" ]; then
-            echo '${config.boot.m1n1ExtraOptions}' >> $out
-          fi
-        '';
+        "m1n1/boot.bin" =
+          if config.boot.m1n1ExtraOptions == "" then
+            "${bootUBoot}/m1n1-u-boot.bin"
+          else
+            pkgs.runCommand "boot.bin" { } ''
+              cp ${bootUBoot}/m1n1-u-boot.bin $out
+              echo '${config.boot.m1n1ExtraOptions}' >> $out
+            '';
       };
 
     in
