@@ -16,6 +16,7 @@ in
     ./boot-m1n1
     ./sound
     ./video
+    ./gravity
   ];
 
   config = lib.mkIf cfg.enable {

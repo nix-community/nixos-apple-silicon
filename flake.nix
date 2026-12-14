@@ -18,7 +18,11 @@
 
       forAllSystems = inputs.nixpkgs.lib.genAttrs systems;
 
-      mkInstallerBootstrapCustom = { system, extraModules ? [] }:
+      mkInstallerBootstrapCustom =
+        {
+          system,
+          extraModules ? [ ],
+        }:
         let
           installer-system = inputs.nixpkgs.lib.nixosSystem {
             inherit system;
@@ -38,7 +42,8 @@
                 nixpkgs.buildPlatform.system = system;
                 nixpkgs.overlays = [ outputs.overlays.default ];
               }
-            ] ++ extraModules;
+            ]
+            ++ extraModules;
           };
 
           config = installer-system.config;
@@ -96,6 +101,10 @@
         {
           linux-asahi = pkgs.linux-asahi.kernel;
           inherit (pkgs) uboot-asahi;
+
+          # Gravity Linux (M4-class Apple Silicon)
+          linux-gravity = pkgs.linux-gravity.kernel;
+          inherit (pkgs) m1n1-gravity mesa-gravity;
 
           installer-bootstrap = mkInstallerBootstrapCustom {
             inherit system;
