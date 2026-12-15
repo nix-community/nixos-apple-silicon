@@ -26,15 +26,15 @@ let
         inherit stdenv lib;
 
         pname = "linux-asahi";
-        version = "7.3.7";
+        version = "7.3.8";
         modDirVersion = version;
         extraMeta.branch = "7.3";
 
         src = fetchFromGitHub {
           owner = "AsahiLinux";
           repo = "linux";
-          tag = "asahi-7.3.7-1";
-          hash = "sha256-5hAoaT9aDf1RwFcxMOPBIWgWEU+lgj7COoa7oQ2WIZI=";
+          tag = "asahi-7.3.8-1";
+          hash = "sha256-ZwJRHqYKeVl2ZQroNhwSa+b5AGRbdk4FJmnq+GkTCTA=";
         };
 
         kernelPatches = [
