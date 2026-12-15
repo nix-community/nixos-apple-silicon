@@ -65,10 +65,6 @@ let
 
               # 10 Gigabit mac mini ethernet port support
               NET_VENDOR_AQUANTIA = yes;
-
-              # TODO: Delete when this makes it's way upstream:
-              # https://github.com/NixOS/nixpkgs/pull/585528
-              DRM_TYR = no;
             };
             features.rust = true;
           }
