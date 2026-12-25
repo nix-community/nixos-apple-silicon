@@ -17,7 +17,7 @@ let
     {
       stdenv,
       lib,
-      fetchFromGitHub,
+      fetchFromGitLab,
       buildLinux,
       ...
     }:
@@ -30,8 +30,9 @@ let
         modDirVersion = version;
         extraMeta.branch = "7.3";
 
-        src = fetchFromGitHub {
-          owner = "AsahiLinux";
+        src = fetchFromGitLab {
+          domain = "gitlab.freedesktop.org";
+          owner = "asahi";
           repo = "linux";
           tag = "asahi-7.3.9-1";
           hash = "sha256-4ZCZXp1CFk1vU8E/fXXStZcwRo+tfLwPCQHxNcpLXZo=";
