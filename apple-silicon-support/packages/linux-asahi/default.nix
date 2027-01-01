@@ -26,7 +26,7 @@ let
         inherit stdenv lib;
 
         pname = "linux-asahi";
-        version = "7.3.10";
+        version = "7.3.11";
         modDirVersion = version;
         extraMeta.branch = "7.3";
 
@@ -34,8 +34,8 @@ let
           domain = "gitlab.freedesktop.org";
           owner = "asahi";
           repo = "linux";
-          tag = "asahi-7.3.10-1";
-          hash = "sha256-CQ7uTWAvFJZgLZ72w7mXF3Zm/6w1sE12iDF5TgIHSgg=";
+          tag = "asahi-7.3.11-1";
+          hash = "sha256-uj4k+aY1mOdM5ksA3MEu6cJEp9Nqo7dgB1T7iu7YsNQ=";
         };
 
         kernelPatches = [
