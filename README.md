@@ -4,6 +4,8 @@ This repository contains package expressions and NixOS configuration modules whi
 
 We aim to generally replicate the experience and software configuration/versions provided by the Asahi Linux reference distro, and we rely primarily on their hard work. Contributions to improve the NixOS experience and address specific issues are welcome, but configuration and versions which diverge significantly will not be accepted.
 
+A matrix room is available at [#asahi:nixos.org](https://matrix.to/#/#asahi:nixos.org).
+
 Please see the documentation and guide below to get started.
 
 ## Documentation
